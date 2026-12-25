@@ -22,16 +22,16 @@ ORtargets = array([[0],[1],[1],[1]])
 # XOR data
 XORtargets = array([[0],[1],[1],[0]])
 
-print "AND logic function"
+print("AND logic function")
 p = pcn.pcn(inputs,ANDtargets)
 p.pcntrain(0.25,16,True)
 
-print "=" * 20
-print "OR logic function"
+print("=" * 20)
+print("OR logic function")
 p = pcn.pcn(inputs,ORtargets)
 p.pcntrain(0.25,6,True)
 
-print "=" * 20
-print "XOR logic function"
+print("=" * 20)
+print("XOR logic function")
 p = pcn.pcn(inputs,XORtargets)
 p.pcntrain(0.25,6,True)

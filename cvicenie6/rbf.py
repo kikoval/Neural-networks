@@ -46,7 +46,7 @@ class rbf:
                 
         if self.usekmeans==0:
             # Version 1: set RBFs to be datapoints
-            indices = range(self.ndata)
+            indices = list(range(self.ndata))
             random.shuffle(indices)
             for i in range(self.nRBF):
                 self.weights1[:,i] = inputs[indices[i],:]
@@ -62,7 +62,8 @@ class rbf:
         # Call Perceptron without bias node (since it adds its own)
         self.perceptron.pcntrain(eta,niterations)
         
-    def rbffwd(self,inputs):
+    def _hidden(self,inputs):
+        """ Activations of the RBF layer, with the bias"""
 
         hidden = zeros((shape(inputs)[0],self.nRBF+1))
 
@@ -75,13 +76,17 @@ class rbf:
         # Add the bias
         hidden[:,-1] = -1
 
-        outputs = self.perceptron._pcnfwd(hidden)
-        return outputs
+        return hidden
+
+    def rbffwd(self,inputs):
+
+        return self.perceptron._pcnfwd(self._hidden(inputs))
     
     def confmat(self,inputs,targets):
         """Confusion matrix"""
 
-        outputs = self.rbffwd(inputs)
+        # Raw activations: thresholded ones can tie in argmax
+        outputs = dot(self._hidden(inputs),self.perceptron.weights)
         nClasses = shape(targets)[1]
 
         if nClasses==1:
@@ -97,5 +102,5 @@ class rbf:
             for j in range(nClasses):
                 cm[i,j] = sum(where(outputs==i,1,0)*where(targets==j,1,0))
 
-        print cm
-        print trace(cm)/sum(cm)
+        print(cm)
+        print(trace(cm)/sum(cm))

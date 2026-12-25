@@ -23,17 +23,17 @@ ORtargets = array([[0],[1],[1],[1]])
 # XOR data
 XORtargets = array([[0],[1],[1],[0]])
 
-print "AND data"
+print("AND data")
 ANDbeta = linreg.linreg(inputs,ANDtargets)
 ANDout = dot(testin,ANDbeta)
-print ANDout
+print(ANDout)
 
-print "OR data"
+print("OR data")
 ORbeta = linreg.linreg(inputs,ORtargets)
 ORout = dot(testin,ORbeta)
-print ORout
+print(ORout)
 
-print "XOR data"
+print("XOR data")
 XORbeta = linreg.linreg(inputs,XORtargets)
 XORout = dot(testin,XORbeta)
-print XORout
+print(XORout)

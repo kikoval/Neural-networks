@@ -14,7 +14,7 @@ class LinearModels:
                 self.imageSize = np.shape(im)
                 x.append(im.flatten())
             else:
-                print '%s was not found' % image
+                print('%s was not found' % image)
         self.nImages = len(x)
         self.X = np.transpose(np.vstack(x))
 
@@ -37,21 +37,20 @@ class LinearModels:
         self.W_GI = np.dot(self.X,np.linalg.pinv(self.X));
 
     def _computeCMM(self):
-        self.X_mean = np.transpose(np.mean(np.transpose(self.X)));
+        self.X_mean = np.mean(self.X,axis=1).reshape(-1,1)
         #Xm = X - repmat(X_mean,1,size(X,2));
         Xm = self.X - np.kron(np.ones((1,np.shape(self.X)[1])), self.X_mean)
         self.W_CMM = np.dot(Xm,np.transpose(Xm))/self.nImages;
 
     def restoreImage(self, imageIndex=None, method='GI', image=None):
         c = self.imageSize[1]
-        if image == None:
-            if imageIndex == None:
+        if image is None:
+            if imageIndex is None:
                 imageIndex = np.random.randint(0, self.nImages)
         
             corruptedImage = self.X[:,imageIndex].copy()
             corruptedImage = corruptedImage.reshape(-1,1)
-            l = np.size(corruptedImage)/c
-            corruptedImage[30*l:40*l] = 0
+            corruptedImage[30*c:40*c] = 0
         else:
             corruptedImage = image
         
@@ -88,7 +87,7 @@ class LinearModels:
         except AttributeError:
             self._computeCMM()
 
-        restoredImage = np.dot(self.W_CMM,(corruptedImage - self.X_mean) + self.X_mean)
+        restoredImage = np.dot(self.W_CMM,corruptedImage - self.X_mean) + self.X_mean
 
         noveltyImage = np.ones(np.size(corruptedImage))
 
@@ -101,7 +100,7 @@ class LinearModels:
         pattern[:,10:20] = 0
         pattern[:,40:50] = 0
         pattern = pattern.flatten().reshape(-1,1)
-        self.restoreImage(pattern, method=method, image=pattern)
+        self.restoreImage(method=method, image=pattern)
 
 def main():
     #images = ['face1.dat', 'face2.dat', 'face3.dat', 'face4.dat', 'face5.dat', 'face6.dat', 'face7.dat', 'face8.dat']

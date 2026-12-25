@@ -25,7 +25,7 @@ H[:,1] = exp(-(x-0.5)**2/4)
 # Computing weight vector
 (w, residuals, rank, s) = np.linalg.lstsq(H,y)
 
-print w
+print(w)
 # Plotting
 plot(x,y,'.')
 plot(x,w[0]*H[:,0]+w[1]*H[:,1],'x')

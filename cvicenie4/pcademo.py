@@ -28,7 +28,7 @@ data[:,0] = a
 data[:,1] = b
 
 x,y,evals,evecs = pca.pca(data,1)
-print y
+print(y)
 figure()
 plot(y[:,0],y[:,1],'.')
 xlabel('x')

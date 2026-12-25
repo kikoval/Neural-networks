@@ -9,7 +9,7 @@
 # Stephen Marsland, 2008
 # Kristian Valentin, 2011
 
-from numpy import shape, ndim, dot, ones, zeros, concatenate, transpose, random, where
+from numpy import shape, ndim, dot, ones, zeros, concatenate, transpose, random, where, argmax, array, trace, sum
 
 class pcn:
 	""" A basic Perceptron"""
@@ -41,7 +41,7 @@ class pcn:
 		inputs = concatenate((self.inputs,-ones((self.nData,1))),axis=1)
 		targets = self.targets
 		# Training
-		change = range(self.nData)
+		change = list(range(self.nData))
 
 		for n in range(nIterations):
 			
@@ -77,7 +77,7 @@ class pcn:
 		"""Confusion matrix"""
 
 		# Add the inputs that match the bias node
-		inputs = concatenate((inputs,-ones((self.nData,1))),axis=1)
+		inputs = concatenate((inputs,-ones((shape(inputs)[0],1))),axis=1)
 		
 		outputs = dot(inputs,self.weights)
 	
@@ -96,20 +96,22 @@ class pcn:
 			for j in range(nClasses):
 				cm[i,j] = sum(where(outputs==i,1,0)*where(targets==j,1,0))
 
-		print cm
-		print trace(cm)/sum(cm)
-		
-	def logic(self):
-		""" Run AND and XOR logic functions"""
+		print(cm)
+		print(trace(cm)/sum(cm))
 
-		a = array([[0,0,0],[0,1,0],[1,0,0],[1,1,1]])
-		b = array([[0,0,0],[0,1,1],[1,0,1],[1,1,0]])
+def logic():
+	""" Run AND and XOR logic functions"""
 
-		p = self.pcn(a[:,0:2],a[:,2:])
-		p.pcntrain(a[:,0:2],a[:,2:],0.25,10)
-		p.confmat(a[:,0:2],a[:,2:])
+	a = array([[0,0,0],[0,1,0],[1,0,0],[1,1,1]])
+	b = array([[0,0,0],[0,1,1],[1,0,1],[1,1,0]])
 
-		q = self.pcn(a[:,0:2],b[:,2:])
-		q.pcntrain(a[:,0:2],b[:,2:],0.25,10)
-		q.confmat(a[:,0:2],b[:,2:])
+	p = pcn(a[:,0:2],a[:,2:])
+	p.pcntrain(0.25,10)
+	p.confmat(a[:,0:2],a[:,2:])
 
+	q = pcn(a[:,0:2],b[:,2:])
+	q.pcntrain(0.25,10)
+	q.confmat(a[:,0:2],b[:,2:])
+
+if __name__ == "__main__":
+	logic()

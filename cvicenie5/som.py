@@ -41,8 +41,8 @@ class som:
         # weights initialization
         if usePCA:
             dummy1,dummy2,evals,evecs = pca.pca(inputs,2)
-            self.weights = np.zeros((self.nDim,x*y))
-            for i in xrange(self.x*self.y):
+            self.weights = np.zeros((self.nDim,x*y)) + np.mean(inputs,axis=0).reshape(-1,1)
+            for i in range(self.x*self.y):
                 for j in range(self.mapDim):
                     self.weights[:,i] += (self.map[j,i]-0.5)*2*evecs[:,j]            
         else:
@@ -52,15 +52,15 @@ class som:
         # pre-computing the map distances
         self.mapDist = np.zeros((self.x*self.y,self.x*self.y))
         if useBCs:
-            for i in xrange(self.x*self.y):
-                for j in xrange(i+1,self.x*self.y):
+            for i in range(self.x*self.y):
+                for j in range(i+1,self.x*self.y):
                     xdist = np.min([(self.map[0,i]-self.map[0,j])**2,(self.map[0,i]+1+1./self.x-self.map[0,j])**2,(self.map[0,i]-1-1./self.x-self.map[0,j])**2,(self.map[0,i]-self.map[0,j]+1+1./self.x)**2,(self.map[0,i]-self.map[0,j]-1-1./self.x)**2])
                     ydist = np.min([(self.map[1,i]-self.map[1,j])**2,(self.map[1,i]+1+1./self.y-self.map[1,j])**2,(self.map[1,i]-1-1./self.y-self.map[1,j])**2,(self.map[1,i]-self.map[1,j]+1+1./self.y)**2,(self.map[1,i]-self.map[1,j]-1-1./self.y)**2])
                     self.mapDist[i,j] = np.sqrt(xdist+ydist)
                     self.mapDist[j,i] = self.mapDist[i,j]                
         else:
-            for i in xrange(self.x*self.y):
-                for j in xrange(i+1,self.x*self.y):
+            for i in range(self.x*self.y):
+                for j in range(i+1,self.x*self.y):
                     self.mapDist[i,j] = np.sqrt((self.map[0,i] - self.map[0,j])**2 + (self.map[1,i] - self.map[1,j])**2)
                     self.mapDist[j,i] = self.mapDist[i,j]
                 
@@ -71,7 +71,7 @@ class som:
         self.nSizeinit = self.nSize
 
         for iterations in range(nIterations):
-            for i in range(self.nData):
+            for i in range(np.shape(inputs)[0]):
                 best,activation = self.somfwd(inputs[i,:])
                 # Update the weights of the best match
                 self.weights[:,best] += self.eta_b * (inputs[i,:] - self.weights[:,best])

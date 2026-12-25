@@ -40,7 +40,7 @@ iris = loadtxt('iris_proc.data',delimiter=',')
 iris[:,:4] = iris[:,:4]-iris[:,:4].mean(axis=0)
 imax = concatenate((iris.max(axis=0)*ones((1,5)),iris.min(axis=0)*ones((1,5))),axis=0).max(axis=0)
 iris[:,:4] = iris[:,:4]/imax[:4]
-print iris[0:5,:]
+print(iris[0:5,:])
 
 # Split into training, validation, and test sets
 target = zeros((shape(iris)[0],3));
@@ -52,7 +52,7 @@ indices = where(iris[:,4]==2)
 target[indices,2] = 1
 
 # Randomly order the data
-order = range(shape(iris)[0])
+order = list(range(shape(iris)[0]))
 random.shuffle(order)
 iris = iris[order,:]
 target = target[order,:]
@@ -64,7 +64,7 @@ validt = target[1::4]
 test = iris[3::4,0:4]
 testt = target[3::4]
 
-#print train.max(axis=0), train.min(axis=0)
+#print(train.max(axis=0), train.min(axis=0))
 
 # Train the network
 import mlp

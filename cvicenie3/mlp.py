@@ -45,20 +45,20 @@ class mlp:
         count = 0
         while np.abs(old_error-new_error)/new_error > 0.01:
             count+=1
-            if verbose: print count
+            if verbose: print(count)
             self.mlptrain(inputs,targets,eta,niterations)
             
             old_error = new_error
             new_error = self._computeError(valid, validtargets)
             
-        print "Stopped", new_error,old_error
+        print("Stopped", new_error,old_error)
         return new_error
-    	
+        
     def mlptrain(self,inputs,targets,eta,niterations, verbose=False):
         """ Train the thing """ 
         # Add the inputs that match the bias node
         inputs = np.concatenate((inputs,-np.ones((self.ndata,1))),axis=1)
-        change = range(self.ndata)
+        change = list(range(self.ndata))
     
         updatew1 = np.zeros((np.shape(self.weights1)))
         updatew2 = np.zeros((np.shape(self.weights2)))
@@ -70,18 +70,18 @@ class mlp:
             #error = self._computeError(inputs, targets)
             error = 0.5*np.sum((targets-self.outputs)**2)
             if verbose and (np.mod(n,100)==0):
-                print "Iteration: ",n, " Error: ",error    
+                print("Iteration: ",n, " Error: ",error)
 
             # Different types of output neurons
             if self.outtype == 'linear':
-            	deltao = (targets-self.outputs)/self.ndata
+                deltao = (targets-self.outputs)/self.ndata
             elif self.outtype == 'logistic':
-            	deltao = (targets-self.outputs)*self.outputs*(1.0-self.outputs)
+                deltao = (targets-self.outputs)*self.outputs*(1.0-self.outputs)
             elif self.outtype == 'softmax':
-            	#deltao = (targets-self.outputs)*self.outputs/self.ndata
+                #deltao = (targets-self.outputs)*self.outputs/self.ndata
                 deltao = (targets-self.outputs)/self.ndata
             else:
-                print "Error: unknown neuron type"
+                print("Error: unknown neuron type")
             
             deltah = self.hidden*(1.0-self.hidden)*(np.dot(deltao,np.transpose(self.weights2)))
 
@@ -108,14 +108,14 @@ class mlp:
 
         # Different types of output neurons
         if self.outtype == 'linear':
-       	    return outputs
+            return outputs
         elif self.outtype == 'logistic':
             return 1.0/(1.0+np.exp(-self.beta*outputs))
         elif self.outtype == 'softmax':
             normalisers = np.sum(np.exp(outputs),axis=1)*np.ones((1,np.shape(outputs)[0]))
             return np.transpose(np.transpose(np.exp(outputs))/normalisers)
         else:
-            print "Error: unknown neuron type"
+            print("Error: unknown neuron type")
 
     def output(self, inputs):
         """Test the train net"""
@@ -145,6 +145,6 @@ class mlp:
             for j in range(nclasses):
                 cm[i,j] = np.sum(np.where(outputs==i,1,0)*np.where(targets==j,1,0))
 
-        print "Confusion matrix is:"
-        print cm
-        print "Percentage Correct: ",np.trace(cm)/np.sum(cm)*100
+        print("Confusion matrix is:")
+        print(cm)
+        print("Percentage Correct: ",np.trace(cm)/np.sum(cm)*100)

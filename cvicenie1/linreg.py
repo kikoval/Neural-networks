@@ -16,6 +16,6 @@ def linreg(inputs,targets):
 	beta = dot(dot(linalg.inv(dot(transpose(inputs),inputs)),transpose(inputs)),targets)
 
 	outputs = dot(inputs,beta)
-	#print shape(beta)
-	#print outputs
+	#print(shape(beta))
+	#print(outputs)
 	return beta

@@ -56,16 +56,16 @@ class pcn:
         inputs = np.concatenate((self.inputs,-np.ones((self.nData,1))),axis=1)
         targets = self.targets
         
-        change = range(self.nData)
+        change = list(range(self.nData))
         error = self._computeError(inputs, targets)
         olderr = np.inf
 
         # Stopping criterion can vary
         # error > 0.1
         # classiffError > 0
-        while np.abs(olderr-error)/error > 0.01:
+        while np.abs(olderr-error) > 0.01*error:
             if verbose:
-                print "Error: %.4f" % error
+                print("Error: %.4f" % error)
             for i in range(np.shape(inputs)[0]):
                 output = self._pcnfwd(inputs[i,:])
                 for j in range(np.shape(self.weights)[0]):
@@ -85,19 +85,19 @@ class pcn:
         inputs = np.concatenate((self.inputs,-np.ones((self.nData,1))),axis=1)
         targets = self.targets
         # Training
-        change = range(self.nData)
+        change = list(range(self.nData))
 
         for n in range(nIterations):
             
             self.outputs = self._pcnfwd(inputs)
             self.weights += eta*np.dot(np.transpose(inputs),self.fd(self.outputs)*(targets-self.outputs))
             if verbose:
-                print "Iteration: ", n
-		print self.weights
-			
-		activations = self._pcnfwd(inputs)
-		print "Final outputs are:"
-		print activations
+                print("Iteration: ", n)
+                print(self.weights)
+                        
+                activations = self._pcnfwd(inputs)
+                print("Final outputs are:")
+                print(activations)
         
             # Randomise order of inputs
             np.random.shuffle(change)
@@ -125,10 +125,10 @@ class pcn:
 
         if nClasses==1:
             nClasses = 2
-            outputs = self.output(inputs)
+            outputs = np.where(self.output(inputs)>0.6,1,0)
         else:
             # Add the inputs that match the bias node
-            inputs = np.concatenate((inputs,-np.ones((self.nData,1))),axis=1)
+            inputs = np.concatenate((inputs,-np.ones((np.shape(inputs)[0],1))),axis=1)
         
             outputs = np.dot(inputs,self.weights)
         
@@ -136,15 +136,13 @@ class pcn:
             outputs = np.argmax(outputs,1)
             targets = np.argmax(targets,1)
 
-        outputs = np.where(outputs>0.6,1,0)
-
         cm = np.zeros((nClasses,nClasses))
         for i in range(nClasses):
             for j in range(nClasses):
                 cm[i,j] = np.sum(np.where(outputs==i,1,0)*np.where(targets==j,1,0))
 
-        print cm
-        print "Classification accuracy: %.2f" % (np.trace(cm)/np.sum(cm)*100.)
+        print(cm)
+        print("Classification accuracy: %.2f" % (np.trace(cm)/np.sum(cm)*100.))
         
 def logic():
     """ Demo"""
@@ -164,7 +162,7 @@ def logic():
     q.confmat(b[:,0:2],b[:,2:])
 
     p = pcn(c[:,0:2],c[:,2:],'sigmoid')
-    q.onlineTrain(0.25, True)
+    p.onlineTrain(0.25, True)
     #p.pcntrain(0.05,100)
     p.confmat(c[:,0:2],c[:,2:])
     

@@ -55,7 +55,6 @@ for i in range(net.x*net.y):
     t[::2,:] = np.tile(net.weights[:,i],(np.shape(neighbours)[1],1))
     t[1::2,:] = np.transpose(net.weights[:,neighbours[0][:]])
     plt.plot(t[:,0],t[:,1],'g-')
-plt.axis([-1,1,-1,1])
 plt.axis('off')
 
 """
@@ -67,7 +66,7 @@ net.somtrain(data,100)
 
 for i in range(net.x*net.y):
     neighbours = np.where(net.mapDist[i,:]<=step)
-    #print neighbours
+    #print(neighbours)
     #n = tile(net.weights[:,i],(shape(neighbours)[1],1))
     t = np.zeros((np.shape(neighbours)[1]*2,np.shape(net.weights)[0]))
     t[::2,:] = np.tile(net.weights[:,i],(np.shape(neighbours)[1],1))

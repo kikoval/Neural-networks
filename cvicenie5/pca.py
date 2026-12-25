@@ -12,17 +12,17 @@
 from pylab import *
 from numpy import *
 
-def pca(data,nRedDim=0,normalise=1):
+def pca(data,nRedDim=0):
     
     # Centre data
     m = mean(data,axis=0)
-    data -= m
+    data = data - m
 
     # Covariance matrix
     C = cov(transpose(data))
 
     # Compute eigenvalues and sort into descending order
-    evals,evecs = linalg.eig(C) 
+    evals,evecs = linalg.eigh(C)
     indices = argsort(evals)
     indices = indices[::-1]
     evecs = evecs[:,indices]
@@ -31,10 +31,6 @@ def pca(data,nRedDim=0,normalise=1):
     if nRedDim>0:
         evecs = evecs[:,:nRedDim]
     
-    if normalise:
-        for i in range(shape(evecs)[1]):
-            evecs[:,i] / linalg.norm(evecs[:,i]) * sqrt(evals[i])
-
     # Produce the new data matrix
     x = dot(transpose(evecs),transpose(data))
     # Compute the original data again

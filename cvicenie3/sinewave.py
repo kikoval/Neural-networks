@@ -61,11 +61,11 @@ show()
     
 #test = concatenate((test,-ones((shape(test)[0],1))),axis=1)
 #outputs = net.mlpfwd(test)
-#print 0.5*sum((outputs-testtarget)**2)
+#print(0.5*sum((outputs-testtarget)**2))
 
-#print out
-#print out.mean(axis=0)
-#print out.var(axis=0)
-#print out.max(axis=0)
-#print out.min(axis=0)
+#print(out)
+#print(out.mean(axis=0))
+#print(out.var(axis=0))
+#print(out.max(axis=0))
+#print(out.min(axis=0))
 
